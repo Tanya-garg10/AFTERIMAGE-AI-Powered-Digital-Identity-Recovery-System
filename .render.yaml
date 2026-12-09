@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: afterimage
+    env: node
+    buildCommand: npm install --legacy-peer-deps && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: GEMINI_API_KEY
+        sync: false  # Set this in Render dashboard
+    healthCheckPath: /api/health
+    autoDeploy: true

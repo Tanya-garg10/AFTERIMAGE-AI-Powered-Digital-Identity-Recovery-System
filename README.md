@@ -113,6 +113,53 @@ AFTERIMAGE/
 2. Create API key
 3. Set as `GEMINI_API_KEY`
 
+---
+
+## ☁️ Deployment
+
+### **Vercel (Recommended)**
+Already configured with `vercel.json`:
+1. Push to GitHub
+2. Import at [vercel.com/new](https://vercel.com/new)
+3. Auto-detects Vite configuration
+4. Add `GEMINI_API_KEY` environment variable (optional)
+5. Deploy → Get URL like `https://afterimage.vercel.app`
+
+### **Render**
+1. Create new Web Service on [Render](https://render.com)
+2. Connect GitHub repository
+3. Configure:
+   - **Build Command**: `npm install && npm run build`
+   - **Start Command**: `npm start`
+   - **Node Version**: 20.x
+4. Add Environment Variables:
+   - `NODE_ENV`: `production`
+   - `GEMINI_API_KEY`: (optional) Your Google Gemini API key
+5. Deploy → Get URL like `https://afterimage.onrender.com`
+
+**If Render build fails**, update build command to: `npm install --legacy-peer-deps && npm run build`
+
+### **Traditional Hosting (Heroku/Railway/DigitalOcean)**
+```bash
+npm run build
+export NODE_ENV=production
+npm start
+```
+
+### **Docker**
+```dockerfile
+FROM node:20-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --only=production
+COPY . .
+RUN npm run build
+EXPOSE 3000
+CMD ["npm", "start"]
+```
+
+---
+
 ## 🤝 Contributing
 
 1. Fork the repository
