@@ -1,0 +1,6 @@
+{
+  "name": "AFTERIMAGE — Digital Identity Recovery",
+  "description": "Your digital identity deserves a recovery plan. Privacy-first, AI-assisted incident assessment, identity dependency mapping, and guided recovery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

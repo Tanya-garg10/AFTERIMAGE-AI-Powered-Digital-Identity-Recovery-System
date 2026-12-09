@@ -1,0 +1,107 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    --qi-bg: #f7f8f5;
+    --qi-surface: #ffffff;
+    --qi-warm: #f0f0ea;
+    --qi-border: #e8eae6;
+    --qi-text: #17191d;
+    --qi-muted: #777c84;
+    --qi-accent: #315ef7;
+    --qi-accent-soft: #eaf0ff;
+    --qi-danger: #e45d5d;
+    --qi-success: #25866b;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    color-scheme: light;
+    background-color: #f7f8f5;
+    color: #17191d;
+  }
+
+  body {
+    background-color: #f7f8f5;
+    color: #17191d;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* React Flow Quiet Intelligence White Canvas */
+.afterimage-flow .react-flow__pane {
+  cursor: grab;
+}
+
+.afterimage-flow .react-flow__controls {
+  background: #ffffff;
+  border: 1px solid #e8eae6;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(23, 25, 29, 0.06);
+}
+
+.afterimage-flow .react-flow__controls-button {
+  background: #ffffff;
+  border-bottom: 1px solid #e8eae6;
+  color: #17191d;
+  fill: #17191d;
+}
+
+.afterimage-flow .react-flow__controls-button:hover {
+  background: #f7f8f5;
+  color: #315ef7;
+  fill: #315ef7;
+}
+
+.afterimage-flow .react-flow__minimap {
+  background: #f7f8f5;
+  border: 1px solid #e8eae6;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 16px rgba(23, 25, 29, 0.05);
+}
+
+.afterimage-flow .react-flow__attribution {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  @page {
+    margin: 16mm;
+  }
+  body {
+    background: #ffffff !important;
+    color: #17191d !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-surface {
+    background: #ffffff !important;
+    color: #17191d !important;
+    border-color: #d4d7d0 !important;
+    box-shadow: none !important;
+  }
+}
