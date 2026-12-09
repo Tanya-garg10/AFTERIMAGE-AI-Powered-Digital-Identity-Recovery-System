@@ -1,6 +1,6 @@
 # 🛡️ AFTERIMAGE — AI-Powered Digital Identity Recovery System
 
-> **"Your digital identity deserves a recovery plan."**
+> **"Your digital identity deserves a recovery plan"**
 
 AFTERIMAGE is a privacy-first, AI-assisted cybersecurity platform that helps individuals respond calmly and systematically after a digital identity compromise.
 
@@ -45,8 +45,6 @@ AFTERIMAGE is a privacy-first, AI-assisted cybersecurity platform that helps ind
 - Ephemeral session reset
 - India cyber safety resources
 
----
-
 ## 🚀 Quick Start
 
 ### Prerequisites
@@ -82,39 +80,6 @@ npm run lint     # Type checking
 npm run clean    # Clean build artifacts
 ```
 
----
-
-## ☁️ Deployment
-
-### **Vercel (Recommended)**
-Already configured with `vercel.json`:
-1. Push to GitHub
-2. Import at [vercel.com/new](https://vercel.com/new)
-3. Auto-detects Vite configuration
-4. Add `GEMINI_API_KEY` environment variable (optional)
-5. Deploy → Get URL like `https://afterimage.vercel.app`
-
-### **Traditional Hosting**
-```bash
-npm run build
-export NODE_ENV=production
-npm start
-```
-
-### **Docker**
-```dockerfile
-FROM node:20-alpine
-WORKDIR /app
-COPY package*.json ./
-RUN npm ci --only=production
-COPY . .
-RUN npm run build
-EXPOSE 3000
-CMD ["npm", "start"]
-```
-
----
-
 ## 🔧 Project Structure
 
 ```
@@ -134,8 +99,6 @@ AFTERIMAGE/
 └── .env.example         # Environment template
 ```
 
----
-
 ## ⚙️ Configuration
 
 ### Environment Variables
@@ -150,18 +113,6 @@ AFTERIMAGE/
 2. Create API key
 3. Set as `GEMINI_API_KEY`
 
----
-
-## 🎯 Design Principles
-
-- ✅ **No fake scanning** - Manual account entry only
-- ✅ **Zero credential collection** - Never asks for passwords/OTPs
-- ✅ **Deterministic priorities** - Rules-based recovery order
-- ✅ **No automated reporting** - User controls all communications
-- ✅ **Server-side AI** - API keys never exposed to browser
-
----
-
 ## 🤝 Contributing
 
 1. Fork the repository
@@ -170,19 +121,13 @@ AFTERIMAGE/
 4. Push to branch (`git push origin feature/AmazingFeature`)
 5. Open Pull Request
 
----
-
 ## 📞 Support
 
 - Issues: [GitHub Issues](https://github.com/Tanya-garg10/AFTERIMAGE-AI-Powered-Digital-Identity-Recovery-System/issues)
 - Create new issue for bugs/features
 
----
-
 ## 📝 License
 
 MIT License - See [LICENSE](LICENSE) file.
 
----
-
-**Built with ❤️ for digital safety and peace of mind.**
+**Built with ❤️ for digital safety and peace of mind**
