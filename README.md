@@ -1,69 +1,188 @@
-# AFTERIMAGE — AI-Powered Digital Identity Recovery System
+# 🛡️ AFTERIMAGE — AI-Powered Digital Identity Recovery System
 
 > **"Your digital identity deserves a recovery plan."**
 
-AFTERIMAGE is a privacy-first, AI-assisted cybersecurity platform that helps individuals respond calmly and systematically after a digital identity compromise. It combines deterministic recovery triage rules, an interactive React Flow identity dependency map, a bilingual (English & Hindi) Gemini-powered explanation copilot, a recovery task tracker, and a printable zero-secret Emergency Kit.
+AFTERIMAGE is a privacy-first, AI-assisted cybersecurity platform that helps individuals respond calmly and systematically after a digital identity compromise.
+
+## ✨ Core Features
+
+### 📊 **Overview Dashboard**
+- Live recovery status and incident summary
+- Progress metrics and priority actions
+- Interactive demo walkthrough
+
+### 🆘 **Emergency Center**
+- 6 incident types supported
+- 5 triage questions for personalized recovery plans
+- Official portal links and rationale
+
+### 🗺️ **Digital Identity Map**
+- Interactive dependency graph (React Flow)
+- Add/remove account categories
+- Visualize connections and risks
+
+### 🤖 **AI Recovery Copilot**
+- Bilingual support (English & Hindi)
+- Google Gemini AI integration
+- **Markdown-formatted responses** (bold, links, lists)
+- Fallback guidance when AI unavailable
+
+### 📝 **Recovery Tracker**
+- 4 task states: Pending, In Progress, Completed, Needs Assistance
+- Status filters and next action prompts
+
+### 🧰 **Emergency Kit**
+- Printable/downloadable `.txt` summary
+- Zero secret storage (no passwords/OTPs)
+- Official safety links
+
+### 📋 **Readiness Assessment**
+- Weighted preparedness checklist
+- Transparent security disclosures
+
+### 🔒 **Privacy Center**
+- Data handling disclosures
+- Ephemeral session reset
+- India cyber safety resources
 
 ---
 
-## Core Capabilities
-
-1. **Overview Dashboard** — Live session recovery status, active incident summary, progress metrics, top priority actions, identity dependency count, readiness score, and a one-click **Try Interactive Demo** walkthrough.
-2. **Emergency Center** — Supports 6 incident types (*Primary email compromised*, *Social media account takeover*, *Phone stolen*, *Credentials exposed*, *Online impersonation*, *Financial account at risk*) and 5 triage questions to generate a deterministic, rule-prioritized recovery plan with official portal links and rationale.
-3. **Digital Identity Map (React Flow)** — Interactive dependency graph allowing users to manually add/remove account categories (*Primary Email*, *Banking*, *Social Media*, *Messaging*, *Cloud Storage*, *Shopping*, *Other*), connect dependencies, mark accounts at risk, and identify root trust anchors.
-4. **AI Recovery Copilot** — Uses Google's `@google/genai` (`gemini-4-hydrogen`) on the server side (`POST /api/copilot/explain`) for plain-language explanations and progress summaries in **English** and **Hindi**, with client- and server-side secret filtering and automatic predefined deterministic fallback guidance if AI is unavailable.
-5. **Recovery Tracker** — Interactive task management across `Pending`, `In Progress`, `Completed`, and `Needs Assistance` states with status filters and a Next Recommended Action prompt.
-6. **Emergency Kit** — Printable and downloadable `.txt` recovery summary containing affected categories, prioritized actions, completed/pending statuses, official India cyber safety links, and future prevention steps—without ever storing passwords, OTPs, or recovery codes.
-7. **Readiness Assessment** — Transparent weighted preparedness checklist with clear disclosure that checklist completion is not a guarantee of account security.
-8. **Privacy Center & India Cyber Safety Resources** — Clear data-handling disclosures, ephemeral session reset, and verified Indian reporting channels (`https://cybercrime.gov.in/`, helpline `1930`, emergency `112`).
-
----
-
-## Responsible Design Boundaries
-
-- **No fake scanning or breach detection**: Accounts and dependencies are manually entered by the user.
-- **Zero credential collection**: Never requests passwords, OTPs, PINs, tokens, or recovery codes.
-- **Deterministic safety priorities**: Critical recovery order comes from vetted TypeScript rules, never AI guesswork.
-- **No automated reporting**: AFTERIMAGE never submits cybercrime reports or contacts authorities automatically.
-- **Server-side Gemini integration**: `GEMINI_API_KEY` stays strictly on the server (`/server/geminiCopilot.ts`), never in browser bundles.
-
----
-
-## Local Setup
+## 🚀 Quick Start
 
 ### Prerequisites
-
 - Node.js 20+ (Node 22 recommended)
 - npm
-- Optional: A `GEMINI_API_KEY` for live AI explanations in the Recovery Copilot (if omitted, AFTERIMAGE automatically provides vetted predefined guidance in English and Hindi).
+- Optional: `GEMINI_API_KEY` for AI features
 
-### Install & Run
-
+### Installation
 ```bash
-npm install
+# Clone repository
+git clone https://github.com/Tanya-garg10/AFTERIMAGE-AI-Powered-Digital-Identity-Recovery-System.git
+cd AFTERIMAGE-AI-Powered-Digital-Identity-Recovery-System
+
+# Install dependencies
+npm install --legacy-peer-deps
+
+# Setup environment
 cp .env.example .env
-# Add your GEMINI_API_KEY to .env if testing live Gemini explanations
+# Add GEMINI_API_KEY to .env (optional)
+
+# Start development server
 npm run dev
 ```
 
-The Express + Vite server runs on `http://localhost:3000`.
+**Server runs on:** `http://localhost:3000`
 
-### Build & Lint
-
+### Build Commands
 ```bash
-npm run lint
-npm run build
-npm start
+npm run build    # Build for production
+npm run preview  # Preview production build
+npm run start    # Start production server
+npm run lint     # Type checking
+npm run clean    # Clean build artifacts
 ```
 
 ---
 
-## GitHub & Vercel Deployment
+## ☁️ Deployment
 
-This repository includes `api/copilot.ts` and `vercel.json` for zero-config Vercel deployment alongside `server.ts` for Node/Cloud Run hosting.
+### **Vercel (Recommended)**
+Already configured with `vercel.json`:
+1. Push to GitHub
+2. Import at [vercel.com/new](https://vercel.com/new)
+3. Auto-detects Vite configuration
+4. Add `GEMINI_API_KEY` environment variable (optional)
+5. Deploy → Get URL like `https://afterimage.vercel.app`
 
-1. Push the project to a GitHub repository.
-2. Import the repository in **Vercel**.
-3. Framework Preset: **Vite** (`npm run build`, output directory `dist`).
-4. Add `GEMINI_API_KEY` under **Project Settings → Environment Variables**.
-5. Deploy. Requests to `/api/copilot/explain` are routed to the serverless function in `/api/copilot.ts`.
+### **Traditional Hosting**
+```bash
+npm run build
+export NODE_ENV=production
+npm start
+```
+
+### **Docker**
+```dockerfile
+FROM node:20-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --only=production
+COPY . .
+RUN npm run build
+EXPOSE 3000
+CMD ["npm", "start"]
+```
+
+---
+
+## 🔧 Project Structure
+
+```
+AFTERIMAGE/
+├── src/                    # React frontend
+│   ├── components/        # UI components
+│   ├── data/             # Rules & guidance
+│   └── types/            # TypeScript types
+├── api/                   # Serverless functions
+│   └── copilot.ts        # Gemini API route
+├── server/               # Backend logic
+│   └── geminiCopilot.ts  # AI integration
+├── server.ts             # Express server
+├── package.json          # Dependencies
+├── vite.config.ts        # Build config
+├── vercel.json          # Deployment config
+└── .env.example         # Environment template
+```
+
+---
+
+## ⚙️ Configuration
+
+### Environment Variables
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `GEMINI_API_KEY` | Optional | Google Gemini API key |
+| `PORT` | Optional | Server port (default: 3000) |
+| `NODE_ENV` | Optional | `production` for production mode |
+
+**Get Gemini API Key:**
+1. Visit: https://makersuite.google.com/app/apikey
+2. Create API key
+3. Set as `GEMINI_API_KEY`
+
+---
+
+## 🎯 Design Principles
+
+- ✅ **No fake scanning** - Manual account entry only
+- ✅ **Zero credential collection** - Never asks for passwords/OTPs
+- ✅ **Deterministic priorities** - Rules-based recovery order
+- ✅ **No automated reporting** - User controls all communications
+- ✅ **Server-side AI** - API keys never exposed to browser
+
+---
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit changes (`git commit -m 'Add feature'`)
+4. Push to branch (`git push origin feature/AmazingFeature`)
+5. Open Pull Request
+
+---
+
+## 📞 Support
+
+- Issues: [GitHub Issues](https://github.com/Tanya-garg10/AFTERIMAGE-AI-Powered-Digital-Identity-Recovery-System/issues)
+- Create new issue for bugs/features
+
+---
+
+## 📝 License
+
+MIT License - See [LICENSE](LICENSE) file.
+
+---
+
+**Built with ❤️ for digital safety and peace of mind.**

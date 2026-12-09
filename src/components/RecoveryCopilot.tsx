@@ -23,6 +23,55 @@ import type {
   RecoveryTask,
 } from '../types/recovery.ts';
 
+// Function to format copilot responses with basic markdown support
+function formatCopilotResponse(text: string): React.ReactNode {
+  // Split by lines and process each line
+  const lines = text.split('\n');
+
+  return lines.map((line, index) => {
+    // Skip empty lines
+    if (line.trim() === '') {
+      return <br key={index} />;
+    }
+
+    // Handle bold text: **bold**
+    let formattedLine = line;
+    formattedLine = formattedLine.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+
+    // Handle italic text: *italic* or _italic_
+    formattedLine = formattedLine.replace(/\*(.*?)\*/g, '<em>$1</em>');
+    formattedLine = formattedLine.replace(/_(.*?)_/g, '<em>$1</em>');
+
+    // Handle links: [text](url)
+    formattedLine = formattedLine.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="text-[#315EF7] hover:underline" target="_blank" rel="noopener noreferrer">$1</a>');
+
+    // Handle lists starting with - or *
+    if (line.trim().match(/^[-*]\s/)) {
+      return (
+        <li key={index} className="ml-4 list-disc">
+          <span dangerouslySetInnerHTML={{ __html: formattedLine.replace(/^[-*]\s/, '') }} />
+        </li>
+      );
+    }
+
+    // Handle numbered lists: 1. 2. etc.
+    if (line.trim().match(/^\d+\.\s/)) {
+      return (
+        <li key={index} className="ml-4 list-decimal">
+          <span dangerouslySetInnerHTML={{ __html: formattedLine.replace(/^\d+\.\s/, '') }} />
+        </li>
+      );
+    }
+
+    // Regular paragraph
+    return (
+      <p key={index} className="mb-2 last:mb-0">
+        <span dangerouslySetInnerHTML={{ __html: formattedLine }} />
+      </p>
+    );
+  });
+}
+
 interface RecoveryCopilotProps {
   incident: ActiveIncident | null;
   tasks: RecoveryTask[];
@@ -216,22 +265,20 @@ export function RecoveryCopilot({
             <button
               type="button"
               onClick={() => onChangeLanguage('en')}
-              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap ${
-                language === 'en'
-                  ? 'bg-[#EAF0FF] text-[#315EF7]'
-                  : 'text-[#777C84] hover:text-[#17191D]'
-              }`}
+              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap ${language === 'en'
+                ? 'bg-[#EAF0FF] text-[#315EF7]'
+                : 'text-[#777C84] hover:text-[#17191D]'
+                }`}
             >
               English
             </button>
             <button
               type="button"
               onClick={() => onChangeLanguage('hi')}
-              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap ${
-                language === 'hi'
-                  ? 'bg-[#EAF0FF] text-[#315EF7]'
-                  : 'text-[#777C84] hover:text-[#17191D]'
-              }`}
+              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap ${language === 'hi'
+                ? 'bg-[#EAF0FF] text-[#315EF7]'
+                : 'text-[#777C84] hover:text-[#17191D]'
+                }`}
             >
               हिन्दी
             </button>
@@ -319,13 +366,18 @@ export function RecoveryCopilot({
                     </div>
                   </div>
                   <div
-                    className={`rounded-xl px-4 py-3.5 text-sm leading-relaxed whitespace-pre-wrap ${
-                      msg.role === 'user'
-                        ? 'bg-[#EAF0FF] text-[#17191D]'
-                        : 'bg-[#F7F8F5] border border-[#E8EAE6] text-[#17191D]'
-                    }`}
+                    className={`rounded-xl px-4 py-3.5 text-sm leading-relaxed ${msg.role === 'user'
+                      ? 'bg-[#EAF0FF] text-[#17191D] whitespace-pre-wrap'
+                      : 'bg-[#F7F8F5] border border-[#E8EAE6] text-[#17191D]'
+                      }`}
                   >
-                    {msg.content}
+                    {msg.role === 'user' ? (
+                      msg.content
+                    ) : (
+                      <div className="space-y-2">
+                        {formatCopilotResponse(msg.content)}
+                      </div>
+                    )}
                   </div>
                 </div>
               ))
